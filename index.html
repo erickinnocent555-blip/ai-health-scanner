@@ -270,7 +270,7 @@ function appendChat(role,text){
  const item=document.createElement('div');item.className='chat-bubble '+(role==='user'?'user':'assistant');item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight;
 }
 function clearMedicalChat(){medicalMessages.length=0;const box=document.getElementById('medicalChat');if(box)box.innerHTML='';}
-async async function sendMedicalMessage(){
+async function sendMedicalMessage(){
  const input=document.getElementById('medicalMessage');if(!input)return;
  const text=input.value.trim();if(!text)return;
  const base=apiBase();
