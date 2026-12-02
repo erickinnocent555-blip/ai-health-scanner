@@ -299,7 +299,7 @@ function updateAIConnection(){
  const ready=!!apiBase();tag.textContent=ready?'API CONFIGURED':'BACKEND SETUP REQUIRED';
  note.textContent=ready?(language==='en'?'AI service address configured.':'Anuani ya huduma ya AI imewekwa.'):(language==='en'?'The chat interface is ready. Connect the secure backend URL to activate live AI responses.':'Sehemu ya mazungumzo iko tayari. Unganisha anuani ya backend salama ili kuwasha majibu ya AI.');
 }
-\nfunction prepareQuestion(){
+function prepareQuestion(){
  const input=document.getElementById('topic'),out=document.getElementById('questionResult');
  if(!input||!out)return;
  const value=input.value.trim();
