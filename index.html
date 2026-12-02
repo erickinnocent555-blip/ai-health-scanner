@@ -23,6 +23,7 @@
   <button class="nav active" data-view="overview" onclick="showView('overview')"><span class="ico">⌂</span><span data-i18n="navHome">Overview</span></button>
   <button class="nav" data-view="assistant" onclick="showView('assistant')"><span class="ico">✧</span><span data-i18n="navAI">AI Assistant</span></button>
   <button class="nav" data-view="symptoms" onclick="showView('symptoms')"><span class="ico">♡</span><span data-i18n="navSymptoms">Symptom Guide</span></button>
+  <button class="nav" data-view="fingerprint" onclick="showView('fingerprint')"><span class="ico">◎</span><span>Fingerprint & Access</span></button>
   <div class="side-label">EXPLORE</div>
   <button class="nav" data-view="library" onclick="showView('library')"><span class="ico">▤</span><span data-i18n="navLibrary">Health Library</span></button>
   <button class="nav" data-view="safety" onclick="showView('safety')"><span class="ico">盾</span><span data-i18n="navSafety">Safety & About</span></button>
@@ -70,6 +71,28 @@
     <div class="row" style="margin-top:14px"><button class="btn outline" id="interviewBack" onclick="interviewBack()" disabled>← Back</button><button class="btn outline" onclick="restartInterview()">Start over</button></div>
   </div>
   <p class="muted" style="font-size:12px" data-i18n="symBoundary">This interview organises your answers; it does not diagnose disease. If you have severe or rapidly worsening symptoms, seek medical care.</p>
+</section>
+
+<section class="view" id="view-fingerprint">
+  <div class="welcome"><div><div class="eyebrow">BIOMETRIC ACCESS & RESEARCH</div><h1>Fingerprint access</h1><div class="muted">Use your device biometric feature to help protect access to your health account.</div></div></div>
+  <div class="grid">
+    <section class="card span6"><div class="card-head"><h3>Secure sign-in</h3><span class="tag">PLANNED FEATURE</span></div>
+      <div class="feature"><span class="qicon">◎</span><div><b>Fingerprint authentication</b><p class="muted">On supported phones, Android BiometricPrompt or secure passkeys can confirm your identity. The phone keeps the fingerprint template; this app should not collect or display the raw fingerprint.</p></div></div>
+      <div class="notice" style="margin-top:15px"><strong>Not active in this preview</strong><span>Secure biometric sign-in needs a real app, passkey setup, secure backend and account recovery. This button does not scan or save fingerprints.</span></div>
+      <button class="btn" style="margin-top:15px" onclick="alert('Fingerprint sign-in will be enabled after secure account authentication is implemented.')">Fingerprint sign-in · coming soon</button>
+    </section>
+    <section class="card span6"><div class="card-head"><h3>Fingerprint health research</h3><span class="tag">RESEARCH ONLY</span></div>
+      <p class="muted">A fingerprint is a skin-ridge pattern. It can help verify identity, but it does not reveal blood group, haemoglobin, glucose, HIV status, DNA sequence or haemoglobin genotype (AA, AS or SS).</p>
+      <p class="muted">Fingerprint lines cannot reliably diagnose illness or provide laboratory results. Any future research claim would require independent scientific and clinical validation.</p>
+      <div class="notice"><strong>What can be recorded?</strong><span>Only an authentication success or failure from the device, not the fingerprint image or biometric template. Separate research requires ethics approval, informed consent and strong data protection.</span></div>
+    </section>
+    <section class="card span12"><h3>Health information the system can actually use</h3><div class="grid">
+      <div class="span6 feature"><span class="qicon">⚕</span><div><b>Laboratory reports</b><p class="muted">Verified CBC/FBC, biochemistry and haemoglobin genotype reports entered by the user or received from an authorised laboratory integration.</p></div></div>
+      <div class="span6 feature"><span class="qicon">♡</span><div><b>Patient-provided history</b><p class="muted">Symptoms, age, allergies, medicines, conditions and previous diagnoses, with permission.</p></div></div>
+      <div class="span6 feature"><span class="qicon">⌁</span><div><b>Validated measurements</b><p class="muted">Blood pressure, temperature, pulse and oxygen saturation from suitable validated devices, with date, units and source recorded.</p></div></div>
+      <div class="span6 feature"><span class="qicon">▤</span><div><b>Clinical follow-up</b><p class="muted">Changes over time, clinician notes and agreed follow-up outcomes, subject to consent and secure access.</p></div></div>
+    </div></section>
+  </div>
 </section>
 <section class="view" id="view-library">
   <div class="welcome"><div><div class="eyebrow">HEALTH LIBRARY</div><h1 data-i18n="libraryTitle">Learn about your health</h1><div class="muted" data-i18n="libraryIntro">A growing library of accessible, reviewed health information is planned.</div></div></div>
