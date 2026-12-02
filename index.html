@@ -256,7 +256,7 @@ async function checkFingerprintSupport(){
 }
 
 const medicalMessages=[];
-function apiBase(){let v='';try{v=localStorage.getItem('ahs-api-base')||'';}catch(e){}return (v||window.AHS_API_BASE_URL||'').trim().replace(/\/$/,'');}
+function apiBase(){let v='';try{v=localStorage.getItem('ahs-api-base')||'';}catch(e){}return (v||window.AHS_API_BASE_URL||'https://ai-health-scanner-api.onrender.com').trim().replace(/\/$/,'');}
 function saveApiBase(){
  const el=document.getElementById('apiBaseInput');if(!el)return;
  const value=el.value.trim().replace(/\/$/,'');
