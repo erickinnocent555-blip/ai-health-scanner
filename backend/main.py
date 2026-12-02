@@ -1,11 +1,13 @@
 import os
+import logging
 from typing import Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from openai import OpenAI
 
-app = FastAPI(title="AI Health Scanner API", version="0.2.0")
+logger = logging.getLogger("uvicorn.error")
+app = FastAPI(title="AI Health Scanner API", version="0.2.1")
 origins = os.getenv("ALLOWED_ORIGINS", "https://erickinnocent555-blip.github.io").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=[x.strip() for x in origins if x.strip()], allow_methods=["GET","POST"], allow_headers=["Content-Type","Authorization"])
 
@@ -52,7 +54,8 @@ This is health information, not emergency care."""
             store=False
         )
         return {"reply":response.output_text,"notice":"AI health information only; not a diagnosis."}
-    except Exception:
+    except Exception as exc:
+        logger.exception("OpenAI health-chat request failed (%s)", type(exc).__name__)
         raise HTTPException(status_code=502, detail="The assistant is temporarily unavailable. Please try again.")
 
 
@@ -88,5 +91,6 @@ Do not prescribe treatment. Keep the answer clear and practical."""
             store=False
         )
         return {"explanation": response.output_text, "notice": "Interpretation based only on the information entered; confirm unclear results with the testing laboratory."}
-    except Exception:
+    except Exception as exc:
+        logger.exception("OpenAI genotype-explain request failed (%s)", type(exc).__name__)
         raise HTTPException(status_code=502, detail="Could not explain this result right now. Please try again.")
