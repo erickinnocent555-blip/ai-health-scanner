@@ -103,7 +103,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
     <section class="card span6"><div class="card-head"><h3>Secure sign-in</h3><span class="tag">PLANNED FEATURE</span></div>
       <div class="feature"><span class="qicon">◎</span><div><b>Fingerprint authentication</b><p class="muted">On supported phones, Android BiometricPrompt or secure passkeys can confirm your identity. The phone keeps the fingerprint template; this app should not collect or display the raw fingerprint.</p></div></div>
       <div class="notice" style="margin-top:15px"><strong>Not active in this preview</strong><span>Secure biometric sign-in needs a real app, passkey setup, secure backend and account recovery. This button does not scan or save fingerprints.</span></div>
-      <button class="btn" style="margin-top:15px" onclick="alert('Fingerprint sign-in will be enabled after secure account authentication is implemented.')">Fingerprint sign-in · coming soon</button>
+      <button class="btn" style="margin-top:15px" onclick="checkFingerprintSupport()">Check fingerprint support on this device</button><p id="fingerprintStatus" class="muted" role="status" aria-live="polite" style="margin-top:10px"></p>
     </section>
     <section class="card span6"><div class="card-head"><h3>Fingerprint health research</h3><span class="tag">RESEARCH ONLY</span></div>
       <p class="muted">A fingerprint is a skin-ridge pattern. It can help verify identity, but it does not reveal blood group, haemoglobin, glucose, HIV status, DNA sequence or haemoglobin genotype (AA, AS or SS).</p>
@@ -158,6 +158,21 @@ function toggleLang(){
  document.querySelectorAll('[data-placeholder]').forEach(el=>{const k=el.getAttribute('data-placeholder');if(dict[k])el.placeholder=dict[k];});
  const b=document.getElementById('langBtn');if(b)b.textContent=language==='en'?'EN / SW':'SW / EN';
  if(document.getElementById('view-symptoms')?.classList.contains('active'))renderInterview();
+}
+async function checkFingerprintSupport(){
+ const status=document.getElementById('fingerprintStatus');
+ if(!status)return;
+ status.textContent=language==='en'?'Checking this browser and device…':'Inakagua browser na kifaa hiki…';
+ try{
+  if(!window.isSecureContext){status.textContent=language==='en'?'This check requires a secure HTTPS page. Open the published HTTPS website.':'Ukaguzi huu unahitaji ukurasa salama wa HTTPS. Fungua website kupitia HTTPS.';return;}
+  if(!window.PublicKeyCredential || !navigator.credentials || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable){
+   status.textContent=language==='en'?'This browser does not expose supported passkey/biometric authentication. Try an updated Chrome browser on a compatible device.':'Browser hii haitoi huduma ya passkey/biometric inayotumika. Jaribu Chrome iliyosasishwa kwenye kifaa kinachokubaliana.';return;
+  }
+  const available=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+  status.textContent=available
+   ? (language==='en'?'Your device appears to support platform authentication (which may use fingerprint, face or device PIN). Sign-in is not enabled yet: a secure server must register and verify a passkey first.':'Kifaa chako kinaonekana kusaidia uthibitishaji wa kifaa (unaoweza kutumia fingerprint, uso au PIN). Kuingia bado hakujawashwa: server salama lazima isajili na kuthibitisha passkey kwanza.')
+   : (language==='en'?'No platform authenticator was detected. Check that screen lock and biometrics are configured, then try again.':'Hakuna mfumo wa uthibitishaji wa kifaa uliogunduliwa. Hakikisha screen lock na biometrics vimewekwa, kisha jaribu tena.');
+ }catch(e){status.textContent=language==='en'?'The device support check could not complete. Update your browser and try again.':'Ukaguzi wa kifaa haukukamilika. Sasisha browser kisha jaribu tena.';}
 }
 function prepareQuestion(){
  const input=document.getElementById('topic'),out=document.getElementById('questionResult');
