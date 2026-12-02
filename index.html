@@ -256,7 +256,15 @@ async function checkFingerprintSupport(){
 }
 
 const medicalMessages=[];
-function apiBase(){let v='';try{v=localStorage.getItem('ahs-api-base')||'';}catch(e){}return (v||window.AHS_API_BASE_URL||'').trim().replace(/\\/$/,'');}\nfunction saveApiBase(){const el=document.getElementById('apiBaseInput');if(!el)return;const value=el.value.trim().replace(/\\/$/,'');if(value&&!/^https:\\/\\//i.test(value)){alert(language==='en'?'Use an HTTPS backend URL.':'Tumia anuani ya backend ya HTTPS.');return;}try{localStorage.setItem('ahs-api-base',value);}catch(e){}updateAIConnection();alert(language==='en'?'AI service address saved on this device.':'Anuani ya huduma ya AI imehifadhiwa kwenye kifaa hiki.');}
+function apiBase(){let v='';try{v=localStorage.getItem('ahs-api-base')||'';}catch(e){}return (v||window.AHS_API_BASE_URL||'').trim().replace(/\/$/,'');}
+function saveApiBase(){
+ const el=document.getElementById('apiBaseInput');if(!el)return;
+ const value=el.value.trim().replace(/\/$/,'');
+ if(value&&!/^https:\/\//i.test(value)){alert(language==='en'?'Use an HTTPS backend URL.':'Tumia anuani ya backend ya HTTPS.');return;}
+ try{localStorage.setItem('ahs-api-base',value);}catch(e){}
+ updateAIConnection();
+ alert(language==='en'?'AI service address saved on this device.':'Anuani ya huduma ya AI imehifadhiwa kwenye kifaa hiki.');
+}
 function appendChat(role,text){
  const box=document.getElementById('medicalChat');if(!box)return;
  const item=document.createElement('div');item.className='chat-bubble '+(role==='user'?'user':'assistant');item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight;
