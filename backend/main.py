@@ -45,7 +45,7 @@ This is health information, not emergency care."""
     try:
         client = OpenAI(api_key=key)
         response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-6.2-astra"),
+            model=os.getenv("OPENAI_MODEL", "gpt-6.2-sol"),
             instructions=instructions,
             input=[{"role":m.role,"content":m.content} for m in body.messages],
             max_output_tokens=900,
@@ -54,3 +54,39 @@ This is health information, not emergency care."""
         return {"reply":response.output_text,"notice":"AI health information only; not a diagnosis."}
     except Exception:
         raise HTTPException(status_code=502, detail="The assistant is temporarily unavailable. Please try again.")
+
+
+class GenotypeRequest(BaseModel):
+    language: Literal["en", "sw"] = "sw"
+    reported_result: str = Field(min_length=1, max_length=1000)
+    test_name: str | None = Field(default=None, max_length=300)
+    lab_comment: str | None = Field(default=None, max_length=1500)
+
+@app.post("/api/genotype-explain")
+def genotype_explain(body: GenotypeRequest):
+    key = os.getenv("OPENAI_API_KEY")
+    if not key:
+        raise HTTPException(status_code=503, detail="AI assistant is not configured.")
+    lang = "Kiswahili" if body.language == "sw" else "English"
+    instructions = f"""Reply in {lang}. You explain haemoglobin genotype laboratory reports for health education.
+Use only the result and details supplied. Do not infer a genotype from fingerprint, appearance, symptoms, ancestry or family assumptions.
+Explain that common haemoglobin genotype labels include AA, AS and SS, but variants and reporting formats can differ. Do not silently convert an unclear result into AA/AS/SS.
+If the supplied result is not clearly one of the stated lab findings, say it is unclear and recommend contacting the testing laboratory or a qualified clinician for confirmation.
+For a clearly reported AA, AS or SS, explain the usual meaning cautiously: AA typically indicates HbA without HbS detected; AS usually indicates sickle cell trait; SS usually indicates sickle cell disease. Stress that interpretation depends on the actual method/report and other haemoglobin variants, and this explanation is not a diagnosis.
+For AS, explain that genetic counselling is useful when planning children; do not make assumptions about a partner's result.
+Do not prescribe treatment. Keep the answer clear and practical."""
+    supplied = "Reported result: " + body.reported_result
+    if body.test_name: supplied += "\\nTest name: " + body.test_name
+    if body.lab_comment: supplied += "\\nLab comment: " + body.lab_comment
+    try:
+        client = OpenAI(api_key=key)
+        response = client.responses.create(
+            model=os.getenv("OPENAI_MODEL", "gpt-6.2-sol"),
+            instructions=instructions,
+            input=supplied,
+            max_output_tokens=650,
+            store=False
+        )
+        return {"explanation": response.output_text, "notice": "Interpretation based only on the information entered; confirm unclear results with the testing laboratory."}
+    except Exception:
+        raise HTTPException(status_code=502, detail="Could not explain this result right now. Please try again.")
