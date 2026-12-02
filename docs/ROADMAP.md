@@ -12,7 +12,9 @@ See [Clinical Product Blueprint](CLINICAL_PRODUCT_BLUEPRINT.md), [Technical Desi
 - [ ] Define intended use and excluded use for every planned feature
 
 ## Phase 1 — Responsible public information MVP
+- [x] Create professional bilingual public dashboard shell and navigation
 - [ ] Build reviewed Kiswahili/English health education library with source and review date
+- [x] Add local symptom-history note builder (not diagnostic; no server storage)
 - [ ] Redesign symptom history flow with clear unknown/not answered options
 - [ ] Add clinically reviewed emergency warning-sign and care-navigation content
 - [ ] Add user-controlled health profile and medication/allergy list
