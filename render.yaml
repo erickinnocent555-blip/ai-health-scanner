@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ai-health-scanner-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.2-sol-healthcare
+      - key: ALLOWED_ORIGINS
+        value: https://erickinnocent555-blip.github.io
