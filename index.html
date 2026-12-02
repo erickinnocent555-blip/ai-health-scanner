@@ -135,6 +135,39 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 </main>
 </div>
 </div>
+<script>
+/* Core application controller and bilingual interface */
+let language = 'en';
+const uiText = {
+ en:{navHome:'Overview',navAI:'AI Assistant',navSymptoms:'Symptom Guide',navLibrary:'Health Library',navSafety:'Safety & About',eyebrow:'YOUR HEALTH, UNDERSTOOD',welcome:'A smarter way to navigate your health.',intro:'Trusted health information, clearer questions and better-prepared conversations with healthcare professionals.',bannerEyebrow:'YOUR DIGITAL HEALTH COMPANION',bannerTitle:'Start with a better health question.',bannerText:'Explore reliable health information or organise what you want to discuss with a healthcare professional.',askBtn:'Explore AI assistant →',quickTitle:'What would you like to do?',qAI:'Understand a health topic',qAIs:'Explore general health information.',qSym:'Organise my symptoms',qSyms:'Prepare a clear symptom history.',qLib:'Explore health library',qLibs:'Browse health topics and guidance.',qSafe:'Know when to seek help',qSafes:'Understand the service safety limits.',qPrep:'Prepare for a visit',qPreps:'Draft questions for your clinician.',qPrivacy:'Learn about privacy',qPrivs:'See how personal health data should be protected.',trustTitle:'Built around trust',trust1:'Evidence-led information',trust1s:'Health content should be reviewed and dated.',trust2:'Human care matters',trust2s:'The assistant supports, not replaces, professionals.',trust3:'Privacy by design',trust3s:'Personal records need consent and secure access.',noticeTitle:'Important',noticeText:'This is an early product preview, not a diagnostic service or emergency provider.',aud1:'Individuals and families',aud1s:'Understand health topics and prepare for care.',aud2:'Patients and caregivers',aud2s:'Organise health information with clear permission.',aud3:'Healthcare professionals',aud3s:'Collaborate through verified, authorised workflows.',aud4:'Laboratories and partners',aud4s:'Share verified results through secure integrations.',assistantTitle:'Explore a health question',assistantIntro:'This preview helps structure a question. It is not connected to a medical AI model yet.',topicLabel:'What would you like to understand?',topicPlaceholder:'For example: What does haemoglobin do?',prepareBtn:'Prepare my question',clearBtn:'Clear',aiBoundary:'What this preview can and cannot do',aiBoundaryText:'It can help you organise a question. It does not provide diagnosis, prescribe treatment or access your medical records.',symTitle:'Let’s understand what you’re experiencing.',symIntro:'I’ll ask one question at a time. Your answers help organise a clear health history.',symBoundary:'This interview organises your answers; it does not diagnose disease. Seek urgent care for severe or rapidly worsening symptoms.'},
+ sw:{navHome:'Muhtasari',navAI:'Msaidizi wa AI',navSymptoms:'Dalili za afya',navLibrary:'Maktaba ya afya',navSafety:'Usalama na maelezo',eyebrow:'AFYA YAKO, KWA UFAHAMU',welcome:'Njia bora ya kuelewa na kufuatilia afya yako.',intro:'Taarifa za afya zinazoaminika na maandalizi bora ya mazungumzo na wataalamu wa afya.',bannerEyebrow:'MSAIDIZI WAKO WA AFYA',bannerTitle:'Anza kwa kuuliza swali bora kuhusu afya.',bannerText:'Pata taarifa za afya au panga mambo unayotaka kujadili na mtaalamu wa afya.',askBtn:'Fungua msaidizi wa AI →',quickTitle:'Ungependa kufanya nini?',qAI:'Elewa mada ya afya',qAIs:'Pata taarifa za jumla kuhusu afya.',qSym:'Panga dalili zangu',qSyms:'Andaa historia ya dalili zako.',qLib:'Fungua maktaba ya afya',qLibs:'Soma mada na mwongozo wa afya.',qSafe:'Jua wakati wa kutafuta msaada',qSafes:'Elewa mipaka ya huduma hii.',qPrep:'Jiandae kwa miadi ya daktari',qPreps:'Andaa maswali ya kumuuliza mtaalamu.',qPrivacy:'Jifunze kuhusu faragha',qPrivs:'Elewa jinsi taarifa binafsi zinavyolindwa.',trustTitle:'Imejengwa kwa kuzingatia uaminifu',trust1:'Taarifa zenye ushahidi',trust1s:'Maudhui ya afya yapitiwe na kuwekwa tarehe.',trust2:'Huduma ya binadamu ni muhimu',trust2s:'Msaidizi husaidia, habadilishi wataalamu.',trust3:'Faragha tangu mwanzo',trust3s:'Taarifa binafsi zinahitaji ridhaa na ulinzi.',noticeTitle:'Muhimu',noticeText:'Huu ni mfano wa awali, si huduma ya utambuzi wa magonjwa wala dharura.',aud1:'Watu binafsi na familia',aud1s:'Elewa mada za afya na jiandae kupata huduma.',aud2:'Wagonjwa na walezi',aud2s:'Panga taarifa za afya kwa ridhaa husika.',aud3:'Wataalamu wa afya',aud3s:'Shirikiana kupitia mifumo iliyoidhinishwa.',aud4:'Maabara na washirika',aud4s:'Shiriki majibu yaliyothibitishwa kwa njia salama.',assistantTitle:'Uliza swali kuhusu afya',assistantIntro:'Mfano huu husaidia kupanga swali. Bado haujaunganishwa na AI ya kitabibu.',topicLabel:'Ungependa kuelewa nini?',topicPlaceholder:'Mfano: Hemoglobin hufanya kazi gani?',prepareBtn:'Andaa swali langu',clearBtn:'Futa',aiBoundary:'Mfano huu unaweza na hauwezi kufanya nini',aiBoundaryText:'Unaweza kusaidia kupanga swali. Hautambui ugonjwa, kuandika dawa au kufikia rekodi zako za afya.',symTitle:'Tuelewe unachopitia.',symIntro:'Nitakuuliza swali moja kwa wakati. Majibu yako yatasaidia kupanga historia ya afya.',symBoundary:'Mahojiano haya hupanga majibu yako; hayatambui ugonjwa. Tafuta huduma ya haraka kwa dalili kali au zinazozidi haraka.'}
+};
+function showView(name){
+ const target=document.getElementById('view-'+name);
+ if(!target)return;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v===target));
+ document.querySelectorAll('.nav[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+ if(name==='symptoms' && typeof renderInterview==='function') renderInterview();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleLang(){
+ language=language==='en'?'sw':'en';
+ const dict=uiText[language];
+ document.documentElement.lang=language;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(dict[k])el.textContent=dict[k];});
+ document.querySelectorAll('[data-placeholder]').forEach(el=>{const k=el.getAttribute('data-placeholder');if(dict[k])el.placeholder=dict[k];});
+ const b=document.getElementById('langBtn');if(b)b.textContent=language==='en'?'EN / SW':'SW / EN';
+ if(document.getElementById('view-symptoms')?.classList.contains('active'))renderInterview();
+}
+function prepareQuestion(){
+ const input=document.getElementById('topic'),out=document.getElementById('questionResult');
+ if(!input||!out)return;
+ const value=input.value.trim();
+ if(!value){out.hidden=false;out.textContent=language==='en'?'Please enter a health question first.':'Tafadhali andika swali lako la afya kwanza.';return;}
+ out.hidden=false;
+ out.textContent=(language==='en'?'Your question is ready to discuss with a healthcare professional:\\n\\n':'Swali lako limeandaliwa kwa ajili ya kujadili na mtaalamu wa afya:\\n\\n')+value+'\\n\\n'+(language==='en'?'This preview does not generate a diagnosis or treatment plan.':'Mfano huu hautoi utambuzi wa ugonjwa au mpango wa matibabu.');
+}
+</script>
 <script>const interviewData={
 en:[
 ['feeling','How are you feeling today?','Tell me in your own words what you are feeling or what made you seek help today. You can describe one or several concerns.','text','Describe how you feel...'],
