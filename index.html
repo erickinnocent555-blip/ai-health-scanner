@@ -195,6 +195,14 @@ function toggleLang(){
  const status=document.getElementById('fingerprintStatus');
  if(status)status.textContent='';
 }
+window.toggleLang = toggleLang;
+document.addEventListener('DOMContentLoaded',()=>{
+ const langButton=document.getElementById('langBtn');
+ if(langButton){
+  langButton.type='button';
+  langButton.addEventListener('click',toggleLang);
+ }
+});
 applyLanguage();
 function bytesToBase64Url(bytes){
  let binary='';new Uint8Array(bytes).forEach(b=>binary+=String.fromCharCode(b));
