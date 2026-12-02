@@ -45,7 +45,7 @@ This is health information, not emergency care."""
     try:
         client = OpenAI(api_key=key)
         response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-6.2-sol-healthcare"),
+            model=os.getenv("OPENAI_MODEL", "gpt-6.2-sol"),
             instructions=instructions,
             input=[{"role":m.role,"content":m.content} for m in body.messages],
             max_output_tokens=900,
@@ -81,7 +81,7 @@ Do not prescribe treatment. Keep the answer clear and practical."""
     try:
         client = OpenAI(api_key=key)
         response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", "gpt-6.2-sol-healthcare"),
+            model=os.getenv("OPENAI_MODEL", "gpt-6.2-sol"),
             instructions=instructions,
             input=supplied,
             max_output_tokens=650,
