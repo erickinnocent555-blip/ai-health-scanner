@@ -11,6 +11,6 @@ services:
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_MODEL
-        value: gpt-6.2-sol-healthcare
+        value: gpt-4.1
       - key: ALLOWED_ORIGINS
         value: https://erickinnocent555-blip.github.io
