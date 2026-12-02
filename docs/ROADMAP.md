@@ -1,50 +1,66 @@
-# AI Health Scanner — Development Roadmap
+# AI Health Scanner — Product and Delivery Roadmap
 
-See [Technical Design](TECHNICAL_DESIGN.md) for the proposed architecture, data flows, security controls and implementation boundaries.
+See [Clinical Product Blueprint](CLINICAL_PRODUCT_BLUEPRINT.md), [Technical Design](TECHNICAL_DESIGN.md) and [Implementation Plan](IMPLEMENTATION_PLAN.md).
 
-## Sprint 1: Public research prototype
-- [x] Founder-controlled repository verified
-- [x] First-launch English/Kiswahili language choice
-- [x] Optional symptom questions with skip path
-- [x] Experimental camera PPG interface
-- [x] Manual lab-value interface without diagnosis
-- [x] Product scope and safety limitations documented
-- [x] Technical architecture proposal documented
-- [ ] Verify GitHub Pages HTTPS camera access on target Android devices
+## Phase 0 — Product foundation
+- [x] Repository and public prototype established
+- [x] Bilingual prototype and optional symptom questions
+- [x] Manual health/lab data capture without diagnosis
+- [x] Technical architecture proposal
+- [x] Clinical product blueprint and safety model
+- [ ] Review product scope with Tanzanian clinicians, pharmacists, lab scientists and community representatives
+- [ ] Define intended use and excluded use for every planned feature
 
-## Sprint 2: Application foundation
-- [ ] Accessibility and responsive UI tests
-- [ ] Explicit units, provenance, dates and laboratory reference ranges
-- [ ] Consent and privacy notice before processing personal health data
-- [ ] Secure local export/import for user-controlled test data
-- [ ] Automated tests and dependency review
-- [ ] Select Android Kotlin/Jetpack Compose and web TypeScript/React implementation foundations
+## Phase 1 — Responsible public information MVP
+- [ ] Build reviewed Kiswahili/English health education library with source and review date
+- [ ] Redesign symptom history flow with clear unknown/not answered options
+- [ ] Add clinically reviewed emergency warning-sign and care-navigation content
+- [ ] Add user-controlled health profile and medication/allergy list
+- [ ] Add printable/shareable health summary
+- [ ] Accessibility, low-bandwidth and low-cost Android usability testing
+- [ ] Clinical content governance and review process
 
-## Sprint 3: Identity and secure records
-- [ ] Account lifecycle and secure recovery
-- [ ] Android BiometricPrompt re-authentication and passkeys where supported
-- [ ] Website WebAuthn/passkeys where supported
-- [ ] Backend API, role-based access, consent records and audit trail
-- [ ] Encrypted health-record storage and user-controlled export
+## Phase 2 — Platform and privacy foundation
+- [ ] Android Kotlin/Compose application shell
+- [ ] Website responsive application shell
+- [ ] FastAPI backend and PostgreSQL migrations
+- [ ] Authentication, account recovery, passkeys and Android biometric re-authentication
+- [ ] Consent, privacy notice, audit events and user data rights workflows
+- [ ] Threat model, privacy impact assessment and security testing
+- [ ] Select production hosting only after legal/data-location review
 
-## Sprint 4: Medical data handling
-- [ ] Structured CBC, biochemistry and genotype data model with provenance
-- [ ] Lab report upload, OCR draft and human verification
-- [ ] Clinician-reviewed educational explanations
-- [ ] Pilot one laboratory integration in a sandbox
-- [ ] Handle amended reports, duplicate results and patient matching safely
+## Phase 3 — Laboratory and longitudinal records
+- [ ] Structured health record and measurement provenance model
+- [ ] Secure report upload and OCR draft extraction
+- [ ] Human verification against original report
+- [ ] CBC and biochemistry explanations using clinician-reviewed rules
+- [ ] Genotype result capture with method, laboratory and specimen provenance
+- [ ] Laboratory sandbox integration and partner agreements
+- [ ] Trend charts and clinician-ready export
 
-## Sprint 5: Research and validation
-- [ ] Define fingerprint research question and protocol separately from authentication
-- [ ] Obtain ethics approval, legal review and explicit research consent before collecting samples
-- [ ] Select legally usable, representative datasets
-- [ ] Define intended use and evaluation protocol
-- [ ] Evaluate sensitivity, specificity, calibration, uncertainty and subgroup performance
-- [ ] Independent clinical review and appropriate prospective validation
-- [ ] Assess Tanzanian privacy and medical-device requirements
+## Phase 4 — Clinically governed symptom navigation
+- [ ] Define narrow intended-use populations and settings
+- [ ] Develop clinician-authored triage pathways and red-flag rules
+- [ ] Retrospective testing followed by appropriate prospective validation
+- [ ] Evaluate sensitivity, specificity, false reassurance, over-triage and subgroup performance
+- [ ] Establish clinical oversight, incident reporting and post-release monitoring
+- [ ] Obtain relevant regulatory assessment/clearance before medical claims
 
-## Sprint 6: Deployment and business
-- [ ] Complete data protection impact assessment and threat model
-- [ ] Select secure hosting, data governance and retention approach
-- [ ] Conduct supervised pilot only within approved scope
-- [ ] Validate customer demand and costs before pricing
+## Phase 5 — Research and advanced AI
+- [ ] Fingerprint research question, protocol and ethics approval
+- [ ] Separate research consent, identifiers, dataset and access control
+- [ ] No fingerprint-to-genotype claims without robust independent evidence
+- [ ] Retrieval-grounded AI explanation layer using approved sources
+- [ ] Validate language quality, factual accuracy, uncertainty and safety in Kiswahili and English
+- [ ] Model versioning, monitoring, rollback and independent evaluation
+- [ ] Clinical AI device pathway assessment where intended purpose requires it
+
+## Phase 6 — Partnerships and social impact
+- [ ] Pilot with willing health facilities, pharmacies, laboratories and universities
+- [ ] Referral pathway agreements and professional escalation process
+- [ ] Community co-design and accessibility programme
+- [ ] Measure comprehension, appropriate referral, user trust and safety outcomes
+- [ ] Expand beyond Tanzania only after country-specific adaptation and approval
+
+## Release gates
+No real patient data before privacy/security controls are approved. No research fingerprint samples before ethics and legal approval. No diagnosis, treatment or clinical performance claims before appropriate clinical validation and regulatory assessment.
